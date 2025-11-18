@@ -1,4 +1,4 @@
-package com.example.voyagooo;
+package com.example.voyageo;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -17,10 +17,11 @@ public class SaisieLieuActivity extends AppCompatActivity {
 
         btnValider.setOnClickListener(v -> {
             String pays = etPays.getText().toString().trim();
-            if(!pays.isEmpty()){
-                Intent intent = new Intent(SaisieLieuActivity.this, InfosLieuActivity.class);
-                intent.putExtra("pays", pays);
-                startActivity(intent);
+            if (!pays.isEmpty()) {
+                Intent resultIntent = new Intent();
+                resultIntent.putExtra("pays", pays);
+                setResult(RESULT_OK, resultIntent);
+                finish();
             }
         });
     }
